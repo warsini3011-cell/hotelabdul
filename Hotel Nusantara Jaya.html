@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hotel Nusantara Jaya</title>
+<meta name="claude:search" content="Halaman web Hotel Nusantara Jaya: daftar tipe kamar dengan harga per malam dan fasilitas, kalkulator total biaya menginap, serta fasilitas umum hotel. Mirip situs hotel atau daftar harga kamar. Bernuansa indigo batik dengan aksen jati.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#18203F; --muted:#5A6280;
+  --indigo:#1B2559; --teak:#8A5A2B; --jade:#2F7F6F; --line:#D9DEEA; --onindigo:#F3F5F9;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#10142B;--surface:#192046;--ink:#E8EBF5;--muted:#A3AACB;--indigo:#0A0E22;--teak:#D9A066;--jade:#6CC3B0;--line:#2B3566;--onindigo:#F3F5F9;}
+}
+:root[data-theme="dark"]{--bg:#10142B;--surface:#192046;--ink:#E8EBF5;--muted:#A3AACB;--indigo:#0A0E22;--teak:#D9A066;--jade:#6CC3B0;--line:#2B3566;--onindigo:#F3F5F9;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;line-height:1.55}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;margin:0;line-height:1.15}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{background:var(--indigo);color:var(--onindigo);position:relative;overflow:hidden;
+  background-image:
+   radial-gradient(circle at 50% 100%,transparent 0 14px,rgba(255,255,255,.07) 14px 16px,transparent 16px 26px,rgba(255,255,255,.07) 26px 28px,transparent 28px),
+   none;
+  background-size:56px 28px}
+.hero .wrap{padding-top:72px;padding-bottom:64px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.2rem);font-weight:700;letter-spacing:-.01em}
+.hero p{max-width:46ch;margin:16px 0 28px;color:#C9CEE6;font-size:1.1rem}
+.btn{display:inline-block;background:var(--teak);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:6px}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+section{padding:56px 0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:60ch}
+.calc{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:24px}
+.calc label{font-weight:600}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:10px}
+.step button{width:40px;height:40px;border:0;background:var(--bg);color:var(--ink);font-size:1.25rem;cursor:pointer}
+.step button:focus-visible{outline:3px solid var(--jade);outline-offset:-3px}
+.step input{width:56px;height:40px;text-align:center;border:0;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none}
+.calc .note{color:var(--muted);font-size:.92rem}
+.room{display:grid;grid-template-columns:1fr auto;gap:12px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.room:last-of-type{border-bottom:1px solid var(--line)}
+.room h3{font-size:1.5rem}
+.meta{color:var(--muted);margin:4px 0 12px;font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.88rem}
+.price{text-align:right;min-width:170px}
+.price .per{font-family:"Newsreader",Georgia,serif;font-size:1.7rem;font-weight:700;color:var(--teak)}
+.price small{display:block;color:var(--muted)}
+.price .tot{margin-top:8px;font-weight:600}
+.fac{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px 36px}
+.fac h3{font-size:1.2rem;color:var(--jade);margin-bottom:6px}
+.fac p{margin:0;color:var(--muted)}
+.band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.95rem}
+@media (max-width:600px){.room{grid-template-columns:1fr}.price{text-align:left}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Hotel Nusantara Jaya</h1>
+    <p>Menginap nyaman dengan sentuhan budaya Indonesia. Pilih tipe kamar, lihat harga per malam, dan hitung total biaya menginap Anda.</p>
+    <a class="btn" href="#kamar">Lihat harga kamar</a>
+  </div>
+</header>
+
+<main>
+<section id="kamar">
+  <div class="wrap">
+    <h2>Kamar dan harga</h2>
+    <p class="sub">Harga per kamar per malam, sudah termasuk sarapan untuk dua orang, pajak, dan layanan.</p>
+
+    <div class="calc">
+      <label for="malam">Lama menginap
+        <span class="step">
+          <button type="button" id="kurang" aria-label="Kurangi malam">−</button>
+          <input id="malam" type="number" min="1" max="30" value="1" inputmode="numeric">
+          <button type="button" id="tambah" aria-label="Tambah malam">+</button>
+        </span> malam
+      </label>
+      <span class="note">Total di setiap kamar mengikuti jumlah malam.</span>
+    </div>
+
+    <div id="daftar"></div>
+  </div>
+</section>
+
+<section class="band" id="fasilitas">
+  <div class="wrap">
+    <h2>Fasilitas hotel</h2>
+    <p class="sub">Tersedia untuk semua tamu tanpa biaya tambahan, kecuali layanan yang tertulis berbayar.</p>
+    <div class="fac">
+      <div><h3>Kolam renang</h3><p>Kolam outdoor buka pukul 06.00–20.00, lengkap dengan kursi santai dan handuk.</p></div>
+      <div><h3>Restoran Warung Jaya</h3><p>Masakan Nusantara dan menu internasional. Sarapan prasmanan pukul 06.00–10.00.</p></div>
+      <div><h3>Wi-Fi cepat</h3><p>Internet gratis di seluruh kamar dan area umum.</p></div>
+      <div><h3>Pusat kebugaran</h3><p>Peralatan kardio dan beban, buka 24 jam untuk tamu menginap.</p></div>
+      <div><h3>Ruang rapat</h3><p>Dua ruang untuk 10–50 orang dengan proyektor dan layar. Berbayar, tarif sesuai permintaan.</p></div>
+      <div><h3>Parkir dan antar-jemput</h3><p>Parkir gratis dan layanan antar-jemput bandara (berbayar). Resepsionis siaga 24 jam.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Hotel Nusantara Jaya. Harga dapat berubah sewaktu-waktu. Hubungi resepsionis untuk pemesanan dan harga akhir.</div>
+</footer>
+
+<script>
+var kamar = [
+  {n:"Standard", u:"22 m²", b:"1 tempat tidur double atau 2 single", h:450000, f:["AC","TV layar datar","Wi-Fi","Kamar mandi dengan shower","Teko listrik"]},
+  {n:"Superior", u:"26 m²", b:"1 tempat tidur queen", h:650000, f:["AC","TV 43 inci","Wi-Fi","Shower air panas","Meja kerja","Minibar"]},
+  {n:"Deluxe", u:"32 m²", b:"1 tempat tidur king, balkon", h:850000, f:["AC","TV 50 inci","Wi-Fi","Bathtub","Balkon","Minibar","Mesin kopi"]},
+  {n:"Junior Suite", u:"45 m²", b:"1 tempat tidur king, ruang duduk", h:1200000, f:["Ruang duduk","TV 55 inci","Wi-Fi","Bathtub","Balkon","Minibar","Akses lounge"]},
+  {n:"Executive Suite", u:"60 m²", b:"1 tempat tidur king, ruang tamu dan makan", h:1800000, f:["Ruang tamu","Ruang makan kecil","TV 65 inci","Wi-Fi","Bathtub","Pemandangan kota","Akses lounge","Antar-jemput bandara"]}
+];
+var rp = function(x){ return "Rp" + x.toLocaleString("id-ID"); };
+var daftar = document.getElementById("daftar");
+var input = document.getElementById("malam");
+
+function render(){
+  var m = Math.min(30, Math.max(1, parseInt(input.value, 10) || 1));
+  var html = "";
+  kamar.forEach(function(k){
+    html += '<article class="room"><div><h3>' + k.n + '</h3><p class="meta">' + k.u + ' · ' + k.b +
+      '</p><ul class="tags">' + k.f.map(function(x){ return "<li>" + x + "</li>"; }).join("") +
+      '</ul></div><div class="price"><div class="per">' + rp(k.h) + '</div><small>per malam</small>' +
+      '<div class="tot">' + rp(k.h * m) + ' untuk ' + m + ' malam</div></div></article>';
+  });
+  daftar.innerHTML = html;
+}
+function set(v){ input.value = Math.min(30, Math.max(1, v)); render(); }
+document.getElementById("kurang").addEventListener("click", function(){ set((parseInt(input.value,10)||1) - 1); });
+document.getElementById("tambah").addEventListener("click", function(){ set((parseInt(input.value,10)||1) + 1); });
+input.addEventListener("input", render);
+input.addEventListener("change", function(){ set(parseInt(input.value,10)||1); });
+render();
+</script>
+</body>
+</html>
